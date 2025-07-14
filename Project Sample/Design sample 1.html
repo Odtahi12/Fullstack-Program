@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VME Consults</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom CSS for elements that need more precise styling */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1581092921461-39b2f2a8b4e3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: none;
+            }
+            
+            .mobile-menu.active {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800">
+    <!-- Top Bar -->
+    <div class="bg-blue-900 text-white py-2 px-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex space-x-4 text-sm">
+                <a href="#" class="hover:text-blue-200"><i class="fas fa-globe mr-1"></i> English</a>
+                <a href="#" class="hover:text-blue-200"><i class="fas fa-question-circle mr-1"></i> Help</a>
+            </div>
+            <div class="flex space-x-4 text-sm">
+                <a href="#" class="hover:text-blue-200"><i class="fas fa-user mr-1"></i> Login</a>
+                <a href="#" class="hover:text-blue-200"><i class="fas fa-user-plus mr-1"></i> Register</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="#" class="text-2xl font-bold text-blue-900">VME <span class="text-blue-600">Consults</span></a>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <div class="dropdown relative">
+                    <button class="font-medium hover:text-blue-600 flex items-center">
+                        Our Services <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                    </button>
+                    <div class="dropdown-menu absolute hidden bg-white shadow-lg rounded mt-2 py-2 w-48 z-10">
+                        <a href="#" class="block px-4 py-2 hover:bg-blue-50">Document Legalization</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-blue-50">Certification Services</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-blue-50">Translation Services</a>
+                    </div>
+                </div>
+                <a href="#" class="font-medium hover:text-blue-600">How It Works</a>
+                <a href="#" class="font-medium hover:text-blue-600">Countries</a>
+                <a href="#" class="font-medium hover:text-blue-600">About Us</a>
+                <a href="#" class="font-medium hover:text-blue-600">Contact</a>
+            </nav>
+            
+            <button class="md:hidden text-blue-900" id="mobile-menu-button">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu container mx-auto px-4 py-2 hidden bg-white" id="mobile-menu">
+            <a href="#" class="block py-2 border-b hover:text-blue-600">Our Services</a>
+            <a href="#" class="block py-2 border-b hover:text-blue-600">How It Works</a>
+            <a href="#" class="block py-2 border-b hover:text-blue-600">Countries</a>
+            <a href="#" class="block py-2 border-b hover:text-blue-600">About Us</a>
+            <a href="#" class="block py-2 border-b hover:text-blue-600">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white py-20 md:py-32">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-6">Professional Document Legalization Services</h1>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">Trust VME Consults  to handle your document authentication and legalization needs with precision and efficiency.</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full transition duration-300">Start Your Application</a>
+                <a href="#" class="bg-white hover:bg-gray-100 text-blue-900 font-bold py-3 px-8 rounded-full transition duration-300">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Center Section -->
+    <section class="bg-gray-100 py-8">
+        <div class="container mx-auto px-4">
+            <div class="bg-white rounded-lg shadow-md p-6 max-w-4xl mx-auto">
+                <h2 class="text-xl font-bold mb-4 text-center">Find Your Document Legalization Center</h2>
+                <div class="flex flex-col md:flex-row gap-4">
+                    <select class="flex-grow p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option>Select a country</option>
+                        <option>United States</option>
+                        <option>United Kingdom</option>
+                        <option>France</option>
+                        <option>Germany</option>
+                        <option>Canada</option>
+                    </select>
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded transition duration-300">
+                        Search <i class="fas fa-search ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Our Document Legalization Services</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="bg-blue-100 p-6">
+                        <i class="fas fa-file-signature text-blue-600 text-4xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Document Authentication</h3>
+                        <p class="text-gray-600">Get your documents authenticated for international use with our streamlined process.</p>
+                    </div>
+                    <div class="p-6">
+                        <a href="#" class="text-blue-600 font-medium hover:text-blue-800">Learn more <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 2 -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="bg-blue-100 p-6">
+                        <i class="fas fa-stamp text-blue-600 text-4xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Apostille Services</h3>
+                        <p class="text-gray-600">Hague Convention apostille services for countries that require this special certification.</p>
+                    </div>
+                    <div class="p-6">
+                        <a href="#" class="text-blue-600 font-medium hover:text-blue-800">Learn more <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 3 -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="bg-blue-100 p-6">
+                        <i class="fas fa-globe-americas text-blue-600 text-4xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Embassy Legalization</h3>
+                        <p class="text-gray-600">Documents requiring embassy legalization for non-Hague Convention countries.</p>
+                    </div>
+                    <div class="p-6">
+                        <a href="#" class="text-blue-600 font-medium hover:text-blue-800">Learn more <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">How Our Document Legalization Works</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Step 1 -->
+                <div class="text-center p-6">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-blue-600 font-bold text-xl">1</span>
+                    </div>
+                    <h3 class="font-bold mb-2">Register Online</h3>
+                    <p class="text-gray-600">Create your account and complete the application form.</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="text-center p-6">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-blue-600 font-bold text-xl">2</span>
+                    </div>
+                    <h3 class="font-bold mb-2">Submit Documents</h3>
+                    <p class="text-gray-600">Gather and submit your documents to our center.</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="text-center p-6">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-blue-600 font-bold text-xl">3</span>
+                    </div>
+                    <h3 class="font-bold mb-2">Processing</h3>
+                    <p class="text-gray-600">We handle all authentication and legalization steps.</p>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="text-center p-6">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-blue-600 font-bold text-xl">4</span>
+                    </div>
+                    <h3 class="font-bold mb-2">Receive Documents</h3>
+                    <p class="text-gray-600">Collect your legalized documents or have them delivered.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">What Our Clients Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Sarah Johnson</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"VME Consult made the document legalization process so easy. Their team was professional and kept me informed at every step."</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Michael Chen</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"I needed documents legalized quickly for an international business deal. VME Consult delivered faster than promised!"</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Amina Diallo</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The staff at the VME Consult center were extremely helpful in explaining exactly what I needed for my university documents."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-blue-900 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6">Ready to Legalize Your Documents?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Start your application today and let our experts handle the complex process for you.</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#" class="bg-white hover:bg-gray-100 text-blue-900 font-bold py-3 px-8 rounded-full transition duration-300">Begin Application</a>
+                <a href="#" class="border-2 border-white hover:bg-white hover:text-blue-900 font-bold py-3 px-8 rounded-full transition duration-300">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Column 1 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">VME Consult</h3>
+                    <p class="text-gray-400 mb-4">Professional document legalization services for individuals and businesses worldwide.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Column 2 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Document Authentication</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Apostille Services</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Embassy Legalization</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Certified Translations</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 3 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Find a Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Track Application</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Fees Calculator</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">FAQs</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 4 -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-2 text-gray-400"></i>
+                            <span class="text-gray-400">123 Legalization Ave, Suite 100<br>New York, NY 10001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-2 text-gray-400"></i>
+                            <span class="text-gray-400">+1 (800) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-gray-400"></i>
+                            <span class="text-gray-400">info@vmeconsult.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 VME Consult. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Cookies Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('active');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
